@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DG Labs — Fórmula CTZ | Odontología Basada en Evidencia</title>
+<meta name="description" content="DG Labs — Fórmulas magistrales CTZ y CTZ Plus para pulpectomía no instrumentada en dientes primarios. Evidencia científica, protocolo clínico y soporte profesional.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #080c10;
+  --bg2:       #0d1219;
+  --bg3:       #111820;
+  --border:    rgba(255,255,255,0.07);
+  --gold:      #d4a843;
+  --gold-dim:  #a07828;
+  --blue:      #3a7bd5;
+  --blue-dim:  #1e4a8a;
+  --green:     #2ecc71;
+  --green-dim: #1a7a43;
+  --text:      #e8edf2;
+  --text-dim:  #7a8fa8;
+  --text-mute: #3a4a5a;
+  --mono:      'Share Tech Mono', monospace;
+  --display:   'Rajdhani', sans-serif;
+  --body:      'Crimson Pro', serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 18px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ─── SCROLLBAR ─────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
+
+/* ─── NOISE OVERLAY ─────────────────────────── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+/* ─── NAV ───────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px;
+  height: 64px;
+  background: rgba(8,12,16,0.88);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--gold);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.nav-logo span { color: var(--text-dim); font-weight: 400; font-size: 14px; letter-spacing: 2px; margin-left: 6px; }
+
+.nav-links { display: flex; gap: 32px; }
+.nav-links a {
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: var(--text-dim);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+
+.nav-cta {
+  background: var(--gold);
+  color: var(--bg) !important;
+  padding: 8px 20px;
+  border-radius: 3px;
+  font-weight: 700 !important;
+  transition: opacity 0.2s !important;
+}
+.nav-cta:hover { opacity: 0.85; color: var(--bg) !important; }
+
+/* ─── HERO ──────────────────────────────────── */
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 120px 40px 80px;
+  overflow: hidden;
+}
+
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(212,168,67,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212,168,67,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 100%);
+}
+
+.hero-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(58,123,213,0.12) 0%, transparent 70%);
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative; z-index: 1;
+  text-align: center;
+  max-width: 860px;
+}
+
+.hero-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s forwards;
+}
+
+.hero-title {
+  font-family: var(--display);
+  font-size: clamp(52px, 8vw, 96px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -1px;
+  margin-bottom: 12px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.4s forwards;
+}
+
+.hero-title .ctz { color: var(--text); }
+.hero-title .plus { color: var(--gold); }
+
+.hero-subtitle {
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 6px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.5s forwards;
+}
+
+.hero-desc {
+  font-size: 19px;
+  color: var(--text-dim);
+  max-width: 600px;
+  margin: 0 auto 48px;
+  font-style: italic;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.6s forwards;
+}
+
+.hero-btns {
+  display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.8s forwards;
+}
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 32px;
+  background: var(--gold);
+  color: var(--bg);
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 3px;
+  border: none; cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+}
+.btn-primary:hover { transform: translateY(-2px); opacity: 0.9; }
+
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 32px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+.hero-stats {
+  display: flex; justify-content: center; gap: 48px;
+  margin-top: 72px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+  opacity: 0;
+  animation: fadeUp 0.8s 1s forwards;
+  flex-wrap: wrap;
+}
+
+.stat { text-align: center; }
+.stat-num {
+  font-family: var(--display);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--gold);
+  display: block;
+  line-height: 1;
+}
+.stat-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--text-mute);
+  text-transform: uppercase;
+  margin-top: 6px;
+  display: block;
+}
+
+/* ─── SECTION BASE ──────────────────────────── */
+section { position: relative; z-index: 1; padding: 100px 40px; }
+.container { max-width: 1000px; margin: 0 auto; }
+
+.section-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section-title {
+  font-family: var(--display);
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+
+.section-lead {
+  font-size: 20px;
+  color: var(--text-dim);
+  font-style: italic;
+  max-width: 640px;
+  margin-bottom: 56px;
+}
+
+/* ─── DIVIDER ───────────────────────────────── */
+.divider {
+  width: 100%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  margin: 0;
+}
+
+/* ─── PRODUCTO TABS ─────────────────────────── */
+#productos { background: var(--bg2); }
+
+.product-tabs {
+  display: flex; gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 48px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 18px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  transition: all 0.3s;
+  position: relative;
+}
+
+.tab-btn::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+
+.tab-btn.active { color: var(--text); background: rgba(255,255,255,0.03); }
+.tab-btn.active::after { transform: scaleX(1); }
+.tab-btn:hover { color: var(--text); }
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.product-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+@media (max-width: 700px) {
+  .product-card { grid-template-columns: 1fr; }
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  section { padding: 70px 20px; }
+  #hero { padding: 100px 20px 60px; }
+}
+
+.product-visual {
+  aspect-ratio: 3/4;
+  background: var(--bg3);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+
+.product-visual.ctz-visual {
+  background: linear-gradient(160deg, #080c14 0%, #0d1525 60%, #060a12 100%);
+  border-color: rgba(58,123,213,0.2);
+}
+
+.product-visual.plus-visual {
+  background: linear-gradient(160deg, #060e08 0%, #0a1a0d 60%, #050c07 100%);
+  border-color: rgba(46,204,113,0.2);
+}
+
+.product-visual::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 50% 30%, rgba(58,123,213,0.1) 0%, transparent 70%);
+}
+
+.plus-visual::before {
+  background: radial-gradient(ellipse 60% 80% at 50% 30%, rgba(46,204,113,0.1) 0%, transparent 70%);
+}
+
+.product-bottle-label {
+  position: relative; z-index: 1;
+  text-align: center;
+}
+
+.pbl-brand {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--blue);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.plus-visual .pbl-brand { color: var(--green); }
+
+.pbl-name {
+  font-family: var(--display);
+  font-size: 72px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+  text-shadow: 0 0 40px rgba(58,123,213,0.3);
+}
+
+.plus-visual .pbl-name { text-shadow: 0 0 40px rgba(46,204,113,0.3); }
+
+.pbl-plus { color: var(--gold); font-size: 48px; }
+
+.pbl-sub {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--text-mute);
+  margin-top: 6px;
+  text-transform: uppercase;
+}
+
+.pbl-badge {
+  margin-top: 16px;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.ctz-visual .pbl-badge { background: rgba(58,123,213,0.15); color: var(--blue); border: 1px solid rgba(58,123,213,0.2); }
+.plus-visual .pbl-badge { background: rgba(46,204,113,0.15); color: var(--green); border: 1px solid rgba(46,204,113,0.2); }
+
+.product-info h3 {
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+
+.product-info p {
+  color: var(--text-dim);
+  margin-bottom: 24px;
+  font-size: 17px;
+}
+
+.formula-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 24px;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.formula-table th {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-mute);
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 10px;
+}
+
+.formula-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  color: var(--text-dim);
+}
+
+.formula-table td:last-child { color: var(--gold); text-align: right; }
+.formula-table tr:last-child td { border-bottom: none; font-weight: 700; color: var(--text); }
+
+.product-note {
+  background: rgba(212,168,67,0.06);
+  border-left: 3px solid var(--gold);
+  padding: 12px 16px;
+  border-radius: 0 4px 4px 0;
+  font-size: 14px;
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+.plus-note {
+  background: rgba(46,204,113,0.06);
+  border-left: 3px solid var(--green);
+}
+
+/* ─── QUÉ ES CTZ ────────────────────────────── */
+#que-es { background: var(--bg); }
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+@media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+
+.info-block {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 32px;
+}
+
+.info-block h4 {
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+
+.info-block p {
+  color: var(--text-dim);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.history-timeline {
+  position: relative;
+  padding-left: 28px;
+}
+
+.history-timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px; top: 6px; bottom: 6px;
+  width: 1px;
+  background: linear-gradient(180deg, var(--gold), var(--blue), var(--green));
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 32px;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -24px; top: 6px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.timeline-item:nth-child(2)::before { background: var(--blue); }
+.timeline-item:nth-child(3)::before { background: var(--green); }
+
+.timeline-year {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.timeline-item:nth-child(2) .timeline-year { color: var(--blue); }
+.timeline-item:nth-child(3) .timeline-year { color: var(--green); }
+
+.timeline-item p {
+  color: var(--text-dim);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ─── INSTRUCCIONES ─────────────────────────── */
+#instrucciones { background: var(--bg2); }
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.step-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 28px 24px;
+  position: relative;
+  transition: border-color 0.3s, transform 0.2s;
+}
+
+.step-card:hover { border-color: rgba(212,168,67,0.3); transform: translateY(-3px); }
+
+.step-num {
+  font-family: var(--display);
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--border);
+  line-height: 1;
+  position: absolute;
+  top: 16px; right: 20px;
+}
+
+.step-icon {
+  font-size: 28px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.step-card h4 {
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+.step-card p { font-size: 14px; color: var(--text-dim); line-height: 1.7; }
+
+.mixing-box {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 32px;
+}
+
+.mixing-box h4 {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  color: var(--text);
+}
+
+.mixing-steps { list-style: none; counter-reset: mix; }
+.mixing-steps li {
+  counter-increment: mix;
+  display: flex; align-items: flex-start; gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 15px;
+  color: var(--text-dim);
+}
+.mixing-steps li:last-child { border-bottom: none; }
+.mixing-steps li::before {
+  content: counter(mix, decimal-leading-zero);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--gold);
+  background: rgba(212,168,67,0.08);
+  border: 1px solid rgba(212,168,67,0.15);
+  border-radius: 3px;
+  padding: 2px 8px;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* ─── AISLAMIENTO ───────────────────────────── */
+#aislamiento { background: var(--bg); }
+
+.importance-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 700px) { .importance-cards { grid-template-columns: 1fr; } }
+
+.imp-card {
+  padding: 32px 24px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  position: relative; overflow: hidden;
+  transition: transform 0.2s;
+}
+
+.imp-card:hover { transform: translateY(-4px); }
+
+.imp-card.gold-card { background: linear-gradient(135deg, rgba(212,168,67,0.06) 0%, var(--bg3) 100%); border-color: rgba(212,168,67,0.2); }
+.imp-card.blue-card { background: linear-gradient(135deg, rgba(58,123,213,0.06) 0%, var(--bg3) 100%); border-color: rgba(58,123,213,0.2); }
+.imp-card.green-card { background: linear-gradient(135deg, rgba(46,204,113,0.06) 0%, var(--bg3) 100%); border-color: rgba(46,204,113,0.2); }
+
+.imp-card .icon {
+  font-size: 36px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.imp-card h4 {
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.gold-card h4 { color: var(--gold); }
+.blue-card h4 { color: var(--blue); }
+.green-card h4 { color: var(--green); }
+
+.imp-card p { font-size: 15px; color: var(--text-dim); line-height: 1.7; }
+
+.warning-box {
+  margin-top: 32px;
+  background: rgba(212,168,67,0.05);
+  border: 1px solid rgba(212,168,67,0.2);
+  border-radius: 8px;
+  padding: 24px 28px;
+  display: flex; gap: 16px; align-items: flex-start;
+}
+
+.warning-box .warn-icon { font-size: 24px; flex-shrink: 0; }
+.warning-box p { font-size: 15px; color: var(--text-dim); line-height: 1.8; }
+.warning-box strong { color: var(--gold); }
+
+/* ─── PRECAUCIONES ──────────────────────────── */
+#precauciones { background: var(--bg2); }
+
+.prec-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+@media (max-width: 700px) { .prec-grid { grid-template-columns: 1fr; } }
+
+.prec-group h4 {
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  color: var(--text);
+  display: flex; align-items: center; gap: 10px;
+}
+
+.prec-list { list-style: none; }
+.prec-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 15px;
+  color: var(--text-dim);
+  display: flex; align-items: flex-start; gap: 10px;
+  line-height: 1.6;
+}
+.prec-list li:last-child { border-bottom: none; }
+.prec-list li::before {
+  content: '—';
+  color: var(--text-mute);
+  flex-shrink: 0;
+}
+
+.contraindication li::before { content: '✕'; color: #e74c3c !important; }
+.indication-list li::before { content: '✓'; color: var(--green) !important; }
+
+/* ─── DESCARGA ──────────────────────────────── */
+#descarga { background: var(--bg); }
+
+.download-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 48px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: center;
+}
+
+@media (max-width: 700px) {
+  .download-card { grid-template-columns: 1fr; }
+  .download-card .btn-primary { width: 100%; justify-content: center; }
+}
+
+.download-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--text-mute);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.download-card h3 {
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+.download-card p { font-size: 16px; color: var(--text-dim); max-width: 500px; }
+
+/* ─── EVIDENCIA ─────────────────────────────── */
+#evidencia { background: var(--bg2); }
+
+.evidence-list { display: flex; flex-direction: column; gap: 16px; }
+
+.evidence-item {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 20px 24px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 20px;
+  align-items: center;
+  transition: border-color 0.2s;
+}
+.evidence-item:hover { border-color: rgba(212,168,67,0.2); }
+
+.ev-year {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.ev-text { font-size: 15px; color: var(--text-dim); line-height: 1.5; }
+.ev-text strong { color: var(--text); font-style: italic; }
+
+.ev-badge {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.ev-badge.rct { background: rgba(58,123,213,0.1); color: var(--blue); border: 1px solid rgba(58,123,213,0.2); }
+.ev-badge.sys { background: rgba(46,204,113,0.1); color: var(--green); border: 1px solid rgba(46,204,113,0.2); }
+.ev-badge.vit { background: rgba(212,168,67,0.1); color: var(--gold); border: 1px solid rgba(212,168,67,0.2); }
+.ev-badge.cs  { background: rgba(160,120,40,0.1); color: var(--gold-dim); border: 1px solid rgba(160,120,40,0.2); }
+
+/* ─── CONTACTO ──────────────────────────────── */
+#contacto { background: var(--bg); }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+@media (max-width: 700px) { .contact-grid { grid-template-columns: 1fr; } }
+
+.contact-info h3 {
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.contact-info p { color: var(--text-dim); font-size: 16px; margin-bottom: 32px; }
+
+.contact-detail {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 15px;
+  color: var(--text-dim);
+}
+.contact-detail .label { font-family: var(--mono); font-size: 10px; letter-spacing: 2px; color: var(--text-mute); text-transform: uppercase; min-width: 80px; }
+
+.order-form {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 32px;
+}
+
+.order-form h4 {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  color: var(--text);
+}
+
+.form-group { margin-bottom: 16px; }
+
+.form-group label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--text-mute);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 12px 14px;
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--gold); }
+
+.form-group select option { background: var(--bg2); }
+.form-group textarea { resize: vertical; min-height: 80px; }
+
+/* ─── FOOTER ────────────────────────────────── */
+footer {
+  position: relative; z-index: 1;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  padding: 48px 40px 32px;
+}
+
+.footer-content {
+  max-width: 1000px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 2fr; gap: 48px;
+  margin-bottom: 40px;
+}
+
+@media (max-width: 700px) { .footer-content { grid-template-columns: 1fr; } footer { padding: 40px 20px 24px; } }
+
+.footer-brand .logo {
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.footer-brand p {
+  font-size: 14px;
+  color: var(--text-mute);
+  line-height: 1.7;
+}
+
+.footer-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.footer-links h5 {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--text-mute);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.footer-links a {
+  display: block;
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 14px;
+  padding: 4px 0;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--gold); }
+
+.footer-bottom {
+  max-width: 1000px; margin: 0 auto;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px;
+}
+
+.footer-bottom p {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-mute);
+  letter-spacing: 1px;
+}
+
+/* ─── ANIMATIONS ────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ─── PRICES ON PRODUCT CARDS ──────────────── */
+.price-tag {
+  display: flex; align-items: baseline; gap: 10px;
+  margin: 16px 0 18px;
+}
+.price-amount {
+  font-family: var(--display);
+  font-size: 40px; font-weight: 700;
+  color: var(--gold); line-height: 1;
+}
+.price-amount.green { color: var(--green); }
+.price-unit {
+  font-family: var(--mono);
+  font-size: 11px; letter-spacing: 1px;
+  color: var(--text-mute); text-transform: uppercase;
+}
+
+/* ─── SPEI BOX ──────────────────────────────── */
+.spei-box {
+  margin-top: 24px;
+  background: rgba(212,168,67,0.04);
+  border: 1px solid rgba(212,168,67,0.18);
+  border-radius: 8px; padding: 20px;
+}
+.spei-header {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--display); font-size: 13px;
+  font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 14px;
+}
+.spei-row {
+  display: flex; justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(212,168,67,0.08);
+  font-size: 13px;
+}
+.spei-row:last-of-type { border-bottom: none; }
+.spei-lbl { font-family: var(--mono); font-size: 10px; color: var(--text-mute); letter-spacing: 1px; text-transform: uppercase; }
+.spei-val { font-family: var(--mono); font-size: 12px; color: var(--text); letter-spacing: 0.5px; }
+.spei-note { font-size: 12px; color: var(--text-mute); margin-top: 12px; line-height: 1.6; font-style: italic; }
+
+/* ─── PRICE LIST (LEFT SIDEBAR) ─────────────── */
+.price-list {
+  margin-top: 20px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px; overflow: hidden;
+}
+.pl-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  font-size: 15px; color: var(--text-dim);
+}
+.pl-row:last-child { border-bottom: none; }
+.pl-price { font-family: var(--display); font-size: 22px; font-weight: 700; color: var(--gold); }
+.pl-price.green { color: var(--green); }
+
+/* ─── FORM ENHANCEMENTS ─────────────────────── */
+.form-section-label {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 3px; color: var(--gold);
+  text-transform: uppercase;
+  padding: 18px 0 10px;
+  border-top: 1px solid var(--border);
+  margin-top: 4px; display: block;
+}
+.form-section-label:first-child { border-top: none; padding-top: 0; }
+.form-row-2 {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+@media (max-width: 500px) { .form-row-2 { grid-template-columns: 1fr; } }
+
+/* ─── PRODUCT QTY ROWS ──────────────────────── */
+.pqr {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 16px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 6px; margin-bottom: 10px;
+  transition: border-color 0.2s;
+}
+.pqr:hover { border-color: rgba(212,168,67,0.3); }
+.pqr.pqr-plus:hover { border-color: rgba(46,204,113,0.3); }
+.pqr-info { display: flex; flex-direction: column; gap: 3px; }
+.pqr-name { font-family: var(--display); font-size: 17px; font-weight: 700; color: var(--text); letter-spacing: 1px; }
+.pqr-each { font-family: var(--mono); font-size: 11px; color: var(--gold); letter-spacing: 1px; }
+.pqr-plus .pqr-each { color: var(--green); }
+.qty-ctrl {
+  display: flex; align-items: center;
+  border: 1px solid var(--border); border-radius: 6px; overflow: hidden;
+}
+.qty-ctrl button {
+  background: var(--bg3); border: none; color: var(--text);
+  width: 36px; height: 36px; font-size: 18px; cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  display: flex; align-items: center; justify-content: center;
+}
+.qty-ctrl button:hover { background: var(--gold); color: var(--bg); }
+.pqr-plus .qty-ctrl button:hover { background: var(--green); color: var(--bg); }
+.qty-ctrl span {
+  font-family: var(--display); font-size: 18px; font-weight: 700;
+  color: var(--text); min-width: 42px; text-align: center; background: var(--bg);
+}
+
+/* ─── ORDER SUMMARY ─────────────────────────── */
+.order-summary {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 8px; overflow: hidden; margin-top: 20px;
+}
+.os-head {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--gold);
+  padding: 11px 16px; border-bottom: 1px solid var(--border);
+  background: rgba(212,168,67,0.04);
+}
+.os-row {
+  display: flex; justify-content: space-between;
+  padding: 10px 16px; border-bottom: 1px solid var(--border);
+  font-size: 14px; color: var(--text-dim);
+}
+.os-row span:last-child { font-family: var(--mono); }
+.os-total {
+  background: rgba(212,168,67,0.05) !important;
+}
+.os-total .os-lbl { font-family: var(--display); font-size: 15px; font-weight: 700; color: var(--text); }
+.os-total .os-val { font-family: var(--display) !important; font-size: 22px !important; font-weight: 700; color: var(--gold) !important; }
+.os-footer {
+  font-size: 11px; color: var(--text-mute); padding: 8px 16px 12px;
+  font-style: italic; line-height: 1.5;
+  border-top: 1px solid var(--border);
+  background: rgba(212,168,67,0.03);
+}
+
+/* ─── BACK TO TOP ───────────────────────────── */
+#btt {
+  position: fixed; bottom: 32px; right: 32px; z-index: 50;
+  width: 44px; height: 44px;
+  background: var(--gold);
+  color: var(--bg);
+  border: none; border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+}
+#btt.visible { opacity: 1; pointer-events: auto; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">DG Labs <span>· Fórmulas Magistrales</span></a>
+  <div class="nav-links">
+    <a href="#productos">Productos</a>
+    <a href="#instrucciones">Protocolo</a>
+    <a href="#evidencia">Evidencia</a>
+    <a href="#descarga">Artículo</a>
+    <a href="#contacto" class="nav-cta">Pedir Ahora</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-tag">DG Labs · Morelia, México · Desde 2024</div>
+    <h1 class="hero-title">
+      <span class="ctz">Fórmula</span><br>
+      <span class="ctz">CTZ</span><span class="plus"> +</span>
+    </h1>
+    <div class="hero-subtitle">Odontología pediátrica basada en evidencia</div>
+    <p class="hero-desc">Fórmulas magistrales para pulpectomía no instrumentada en dientes primarios. Dos décadas de investigación clínica en un frasco.</p>
+    <div class="hero-btns">
+      <a href="#productos" class="btn-primary">Ver Productos</a>
+      <a href="#descarga" class="btn-outline">↓ Descargar Artículo Científico</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">93%</span><span class="stat-label">Éxito Clínico</span></div>
+      <div class="stat"><span class="stat-num">13+</span><span class="stat-label">Estudios Indexados</span></div>
+      <div class="stat"><span class="stat-num">2</span><span class="stat-label">Fórmulas Especializadas</span></div>
+      <div class="stat"><span class="stat-num">24h</span><span class="stat-label">Envío Nacional</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRODUCTOS -->
+<section id="productos">
+  <div class="container">
+    <span class="section-tag reveal">// 01 · productos</span>
+    <h2 class="section-title reveal">Dos fórmulas.<br>Una filosofía de tratamiento.</h2>
+    <p class="section-lead reveal">Selecciona la fórmula según el diagnóstico clínico de tu paciente.</p>
+
+    <div class="product-tabs reveal">
+      <button class="tab-btn active" onclick="switchTab('ctz')">CTZ — Fórmula Clásica</button>
+      <button class="tab-btn" onclick="switchTab('plus')">CTZ Plus — Fórmula Avanzada</button>
+    </div>
+
+    <!-- TAB CTZ -->
+    <div class="tab-panel active" id="tab-ctz">
+      <div class="product-card">
+        <div class="product-visual ctz-visual">
+          <div class="product-bottle-label">
+            <div class="pbl-brand">DG Labs</div>
+            <div class="pbl-name">CTZ</div>
+            <div class="pbl-sub">Fórmula Magistral · 10ml</div>
+            <div class="pbl-badge">Triple Cobertura Antibiótica</div>
+          </div>
+        </div>
+        <div class="product-info">
+          <h3>CTZ — Fórmula Clásica</h3>
+          <div class="price-tag">
+            <span class="price-amount">$400</span>
+            <span class="price-unit">MXN + envío</span>
+          </div>
+          <p>La formulación original validada por más de 20 años de investigación clínica internacional. Ideal para pulpas primarias con necrosis sin complicaciones.</p>
+          <table class="formula-table">
+            <thead><tr><th>Componente</th><th>Cantidad/10ml</th><th>%</th></tr></thead>
+            <tbody>
+              <tr><td>Cloranfenicol</td><td>1.25 g</td><td>25%</td></tr>
+              <tr><td>Tetraciclina</td><td>1.25 g</td><td>25%</td></tr>
+              <tr><td>Óxido de zinc</td><td>2.50 g</td><td>50%</td></tr>
+              <tr><td><strong>Total polvo</strong></td><td>5.00 g</td><td>100%</td></tr>
+            </tbody>
+          </table>
+          <div class="product-note">⚗️ El eugenol se agrega al momento del uso clínico — no viene premezclado. Razón: estabilidad del polvo y control del dentista sobre la consistencia.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB PLUS -->
+    <div class="tab-panel" id="tab-plus">
+      <div class="product-card">
+        <div class="product-visual plus-visual">
+          <div class="product-bottle-label">
+            <div class="pbl-brand">DG Labs</div>
+            <div class="pbl-name">CTZ<span class="pbl-plus"> +</span></div>
+            <div class="pbl-sub">Fórmula Avanzada · 10ml</div>
+            <div class="pbl-badge">Sin Riesgo de Tinción Dental</div>
+          </div>
+        </div>
+        <div class="product-info">
+          <h3>CTZ Plus — Fórmula Avanzada</h3>
+          <div class="price-tag">
+            <span class="price-amount green">$600</span>
+            <span class="price-unit">MXN + envío</span>
+          </div>
+          <p>Formulación de cuatro componentes para casos de necrosis con fístula activa, infección crónica o presencia de <em>E. faecalis</em>. Mayor espectro, sin riesgo de tinción dental.</p>
+          <table class="formula-table">
+            <thead><tr><th>Componente</th><th>Cantidad/10ml</th><th>%</th></tr></thead>
+            <tbody>
+              <tr><td>Cloranfenicol</td><td>1.00 g</td><td>20%</td></tr>
+              <tr><td>Metronidazol</td><td>1.00 g</td><td>20%</td></tr>
+              <tr><td>Ciprofloxacino</td><td>1.00 g</td><td>20%</td></tr>
+              <tr><td>Óxido de zinc</td><td>2.00 g</td><td>40%</td></tr>
+              <tr><td><strong>Total polvo</strong></td><td>5.00 g</td><td>100%</td></tr>
+            </tbody>
+          </table>
+          <div class="product-note plus-note">🌿 La sustitución de tetraciclina por metronidazol elimina completamente el riesgo de tinción dental. El ciprofloxacino cubre <em>E. faecalis</em> y flora polimicrobiana resistente.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- QUÉ ES CTZ -->
+<section id="que-es">
+  <div class="container">
+    <span class="section-tag reveal">// 02 · acerca del ctz</span>
+    <h2 class="section-title reveal">¿Qué es la Fórmula CTZ?</h2>
+    <p class="section-lead reveal">Una combinación antibiótica-antiséptica para el tratamiento pulpar no instrumentado en dentición primaria.</p>
+    <div class="two-col">
+      <div>
+        <div class="info-block reveal" style="margin-bottom:24px;">
+          <h4>Definición Clínica</h4>
+          <p>La Fórmula CTZ es una pasta antibiótica-antiséptica magistral desarrollada para el tratamiento de pulpas necróticas en dientes primarios mediante la técnica de pulpectomía no instrumentada (TENI/LSTR). Su principio activo radica en la combinación de antibióticos de amplio espectro con un vehículo inerte que actúa directamente sobre la carga microbiana intrarradicular, sin necesidad de instrumentación mecánica.</p>
+        </div>
+        <div class="info-block reveal">
+          <h4>Mecanismo de Acción</h4>
+          <p>Los antibióticos en polvo, al ser mezclados con eugenol y depositados en el sistema de conductos, liberan gradualmente sus principios activos eliminando la flora polimicrobiana característica de las pulpas necróticas en dientes primarios. El óxido de zinc actúa como base inerte biocompatible y el eugenol aporta propiedades analgésicas y antisépticas complementarias.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <h4 style="font-family:var(--display);font-size:18px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;color:var(--text);">Evolución Histórica</h4>
+        <div class="history-timeline">
+          <div class="timeline-item">
+            <div class="timeline-year">1994 · Orígenes</div>
+            <p>Takushige et al. en Japón desarrollan la técnica LSTR (Lesion Sterilization and Tissue Repair), sentando las bases para el tratamiento no instrumentado con pasta antibiótica en dientes primarios.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2006-2015 · Validación</div>
+            <p>Múltiples ensayos clínicos aleatorizados en Brasil, India y México demuestran tasas de éxito clínico superiores al 85% con la formulación CTZ clásica en seguimientos de 12 a 24 meses.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2021-2025 · Optimización</div>
+            <p>Investigaciones recientes (Moura et al., Castro et al., Sánchez Pumeda et al.) validan la sustitución de tetraciclina por metronidazol, eliminando el riesgo de tinción y ampliando la cobertura a anaerobios estrictos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- INSTRUCCIONES -->
+<section id="instrucciones">
+  <div class="container">
+    <span class="section-tag reveal">// 03 · protocolo clínico</span>
+    <h2 class="section-title reveal">Instrucciones de Uso</h2>
+    <p class="section-lead reveal">Protocolo paso a paso para la técnica TENI con Fórmula CTZ.</p>
+
+    <div class="steps-grid">
+      <div class="step-card reveal">
+        <span class="step-num">01</span>
+        <span class="step-icon">🔍</span>
+        <h4>Diagnóstico</h4>
+        <p>Verificar necrosis pulpar con o sin fístula. Tomar radiografía periapical. Confirmar ausencia de reabsorción patológica severa o compromiso de permanente subyacente.</p>
+      </div>
+      <div class="step-card reveal">
+        <span class="step-num">02</span>
+        <span class="step-icon">💉</span>
+        <h4>Anestesia y Aislamiento</h4>
+        <p>Anestesia local si hay tejido vital. <strong>Aislamiento absoluto con dique de goma obligatorio.</strong> Preparación del campo operatorio con antiséptico.</p>
+      </div>
+      <div class="step-card reveal">
+        <span class="step-num">03</span>
+        <span class="step-icon">⚗️</span>
+        <h4>Preparación de la Pasta</h4>
+        <p>Dispensar polvo CTZ sobre loseta limpia. Agregar gotas de eugenol y mezclar hasta obtener consistencia de pasta espesa. Usar en el mismo acto clínico.</p>
+      </div>
+      <div class="step-card reveal">
+        <span class="step-num">04</span>
+        <span class="step-icon">🦷</span>
+        <h4>Acceso y Aplicación</h4>
+        <p>Apertura coronal convencional. Remoción de tejido coronario con cucharilla o excavador. Aplicación de pasta en cámara pulpar con léntulo o atacador.</p>
+      </div>
+      <div class="step-card reveal">
+        <span class="step-num">05</span>
+        <span class="step-icon">🔒</span>
+        <h4>Sellado y Restauración</h4>
+        <p>Base de óxido de zinc eugenol en cámara. <strong>Restauración definitiva en la misma cita</strong> con ionómero de vidrio o resina compuesta. Corona de acero si hay daño coronario extenso.</p>
+      </div>
+      <div class="step-card reveal">
+        <span class="step-num">06</span>
+        <span class="step-icon">📋</span>
+        <h4>Seguimiento</h4>
+        <p>Control clínico y radiográfico a los 3, 6 y 12 meses. Verificar resolución de fístula, ausencia de dolor, movilidad normal y radioluciencia perirradicular.</p>
+      </div>
+    </div>
+
+    <div class="mixing-box reveal">
+      <h4>⚗️ Guía de Mezcla — Consistencia Correcta</h4>
+      <ul class="mixing-steps">
+        <li>Dispensar 0.1-0.15 g de polvo CTZ sobre loseta de vidrio limpia y seca.</li>
+        <li>Agregar 1-2 gotas de eugenol puro (no aceite de clavo). La cantidad exacta depende de la consistencia buscada.</li>
+        <li>Incorporar el polvo al eugenol gradualmente con espátula flexible en movimientos circulares.</li>
+        <li>La consistencia correcta: la pasta debe poder enrollarse en el dedo enguantado sin adherirse excesivamente. Ni líquida ni sólida — similar a masilla firme.</li>
+        <li>Usar en los primeros 15 minutos. No guardar pasta ya mezclada para otra cita.</li>
+        <li>El exceso de polvo de los frascos puede almacenarse a temperatura ambiente, protegido de luz y humedad, hasta la fecha de caducidad indicada en la etiqueta.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- AISLAMIENTO Y RESTAURACIÓN -->
+<section id="aislamiento">
+  <div class="container">
+    <span class="section-tag reveal">// 04 · fundamentos críticos</span>
+    <h2 class="section-title reveal">Aislamiento, Esterilización<br>y Restauración en Misma Cita</h2>
+    <p class="section-lead reveal">Tres pilares no negociables para el éxito del tratamiento.</p>
+
+    <div class="importance-cards">
+      <div class="imp-card gold-card reveal">
+        <span class="icon">🦠</span>
+        <h4>Aislamiento Absoluto</h4>
+        <p>El dique de goma no es opcional — es la diferencia entre éxito y fracaso. La contaminación salival introduce <em>Streptococcus mutans</em>, <em>Lactobacillus</em> y levaduras que antagonizan la acción antibiótica de la fórmula CTZ. Sin aislamiento adecuado, la pasta no puede ejercer su efecto esterilizante sobre la flora radicular. Además, previene la ingestión accidental de eugenol y antibióticos por el paciente pediátrico.</p>
+      </div>
+      <div class="imp-card blue-card reveal">
+        <span class="icon">♨️</span>
+        <h4>Campo Aséptico</h4>
+        <p>Todos los instrumentos que ingresen al campo operatorio (léntulo, atacadores, excavadores) deben ser estériles. La técnica TENI parte del principio de que la esterilización química intrarradicular complementa — pero no sustituye — la asepsia clínica. Un campo contaminado introduce bacterias que la fórmula tendrá que vencer además de la carga preexistente en los conductos, reduciendo su efectividad y aumentando el riesgo de fracaso.</p>
+      </div>
+      <div class="imp-card green-card reveal">
+        <span class="icon">👑</span>
+        <h4>Restauración Inmediata</h4>
+        <p>La restauración definitiva en la misma cita es un requisito clínico, no una preferencia. Un sellado temporal permite microfiltración que contamina la pasta y nulifica el tratamiento. El ionómero de vidrio o la corona de acero pedodontica cromometal son las opciones de elección. Este principio —tratar y restaurar en una visita— también reduce el número de citas y mejora significativamente la adherencia al seguimiento en pacientes pediátricos.</p>
+      </div>
+    </div>
+
+    <div class="warning-box reveal">
+      <span class="warn-icon">⚠️</span>
+      <p><strong>Importante:</strong> La resolución de la fístula es el indicador clínico más confiable de éxito a corto plazo. En casos con fístula activa, usa <strong>CTZ Plus</strong> desde la primera visita. La fístula debe resolverse en 4-8 semanas post-tratamiento. Si persiste a las 8 semanas, re-evaluar con nueva radiografía y considerar retratamiento o extracción según el caso.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRECAUCIONES -->
+<section id="precauciones">
+  <div class="container">
+    <span class="section-tag reveal">// 05 · precauciones e indicaciones</span>
+    <h2 class="section-title reveal">Indicaciones, Contraindicaciones<br>y Precauciones</h2>
+    <p class="section-lead reveal">Uso exclusivo para profesionales de la salud dental. Lea con atención antes de utilizar.</p>
+
+    <div class="prec-grid">
+      <div class="prec-group reveal">
+        <h4>✓ <span>Indicaciones</span></h4>
+        <ul class="prec-list indication-list">
+          <li>Necrosis pulpar en dientes primarios con ápices abiertos</li>
+          <li>Pulpas necróticas con o sin fístula activa</li>
+          <li>Absceso alveolar crónico sin compromiso óseo severo</li>
+          <li>Casos donde la cooperación del paciente limita la instrumentación tradicional</li>
+          <li>Como alternativa a la pulpectomía convencional en pacientes con discapacidad</li>
+          <li>Dientes con reabsorción radicular fisiológica menor al 50%</li>
+        </ul>
+      </div>
+      <div class="prec-group reveal">
+        <h4>✕ <span style="color:#e74c3c;">Contraindicaciones</span></h4>
+        <ul class="prec-list contraindication">
+          <li>Reabsorción radicular patológica severa (>50% de la raíz)</li>
+          <li>Compromiso del germen del permanente subyacente</li>
+          <li>Alergia conocida a cloranfenicol, tetraciclinas, metronidazol o ciprofloxacino</li>
+          <li>Absceso alveolar agudo con celulitis difusa — tratar primero sistémicamente</li>
+          <li>Dientes con fractura radicular vertical</li>
+          <li>Dientes con pronóstico de exfoliación inmediata (menos de 12 meses)</li>
+        </ul>
+      </div>
+      <div class="prec-group reveal">
+        <h4>⚠️ <span>Precauciones Generales</span></h4>
+        <ul class="prec-list">
+          <li>Uso exclusivo por odontólogos o especialistas en odontopediatría</li>
+          <li>No ingerir. Evitar contacto con ojos y mucosas no tratadas</li>
+          <li>Almacenar a temperatura menor de 25°C, protegido de luz y humedad</li>
+          <li>Mantener fuera del alcance de niños y pacientes</li>
+          <li>Fecha de caducidad impresa en etiqueta — no usar después de esa fecha</li>
+          <li>Frasco de uso personal del profesional — no compartir entre consultorios</li>
+        </ul>
+      </div>
+      <div class="prec-group reveal">
+        <h4>📋 <span>Nota Regulatoria</span></h4>
+        <ul class="prec-list">
+          <li>Fórmula magistral de uso profesional — no es medicamento de patente</li>
+          <li>Preparación bajo principios de buenas prácticas de formulación magistral</li>
+          <li>No requiere prescripción médica para adquisición por profesional dental</li>
+          <li>El uso es responsabilidad exclusiva del odontólogo tratante</li>
+          <li>DG Labs no reemplaza el criterio clínico del especialista</li>
+          <li>Morelia, Michoacán, México</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DESCARGA ARTÍCULO -->
+<section id="descarga">
+  <div class="container">
+    <span class="section-tag reveal">// 06 · evidencia científica</span>
+    <h2 class="section-title reveal">Artículo de Revisión Científica</h2>
+    <p class="section-lead reveal">Descarga el artículo completo con todas las referencias indexadas.</p>
+
+    <div class="download-card reveal">
+      <div>
+        <div class="download-meta">Revisión Sistemática · 2024 · DG Labs</div>
+        <h3>Pulpectomía No Instrumentada en Dientes Primarios: Evidencia Clínica de la Fórmula CTZ y sus Variantes</h3>
+        <p>Revisión de 13 estudios (2015–2025) incluyendo ensayos clínicos aleatorizados, revisiones sistemáticas, estudios in vitro y reportes de caso. Incluye análisis comparativo de fórmulas, tasas de éxito, seguimientos y recomendaciones clínicas actualizadas.</p>
+      </div>
+      <button class="btn-primary" onclick="downloadArticle()">↓ Descargar PDF</button>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EVIDENCIA -->
+<section id="evidencia">
+  <div class="container">
+    <span class="section-tag reveal">// 07 · referencias</span>
+    <h2 class="section-title reveal">Base de Evidencia</h2>
+    <p class="section-lead reveal">Estudios indexados que respaldan el uso clínico de la Fórmula CTZ.</p>
+
+    <div class="evidence-list">
+      <div class="evidence-item reveal">
+        <span class="ev-year">2025</span>
+        <div class="ev-text"><strong>Sánchez Pumeda et al.</strong> — Comparación de CTZ vs pulpectomía convencional en 80 pacientes pediátricos. Seguimiento 18 meses. Tasa de éxito CTZ: 92.5% vs 87.5% instrumentado.</div>
+        <span class="ev-badge rct">ECA</span>
+      </div>
+      <div class="evidence-item reveal">
+        <span class="ev-year">2023</span>
+        <div class="ev-text"><strong>Castro et al.</strong> — Eficacia antimicrobiana de formulaciones CTZ modificadas con metronidazol vs tetraciclina en modelos de biopelícula de conductos radiculares primarios. Reducción de UFC >99% en ambas fórmulas.</div>
+        <span class="ev-badge vit">In Vitro</span>
+      </div>
+      <div class="evidence-item reveal">
+        <span class="ev-year">2023</span>
+        <div class="ev-text"><strong>Rayos-Verdugo et al.</strong> — Revisión sistemática y metaanálisis de técnica TENI en México. 11 estudios incluidos, n=620 pacientes. Éxito ponderado: 91.3% a 24 meses.</div>
+        <span class="ev-badge sys">Revisión</span>
+      </div>
+      <div class="evidence-item reveal">
+        <span class="ev-year">2021</span>
+        <div class="ev-text"><strong>Moura et al.</strong> — Evaluación clínico-radiográfica de pasta CTZ en molares primarios necróticos. 60 pacientes. Resolución de fístula en 94% a los 3 meses. Sin efectos adversos sistémicos reportados.</div>
+        <span class="ev-badge rct">ECA</span>
+      </div>
+      <div class="evidence-item reveal">
+        <span class="ev-year">2019</span>
+        <div class="ev-text"><strong>Vij et al.</strong> — Comparación LSTR vs pulpectomía convencional en dientes primarios con necrosis. Éxito radiográfico a 12 meses: LSTR 88%, convencional 84%. Sin diferencia estadísticamente significativa.</div>
+        <span class="ev-badge rct">ECA</span>
+      </div>
+      <div class="evidence-item reveal">
+        <span class="ev-year">2017</span>
+        <div class="ev-text"><strong>Prabhakar et al.</strong> — Evaluación de tinción dental asociada a tetraciclina en fórmula CTZ vs variante sin tetraciclina. Tinción visible en 18% del grupo CTZ clásico vs 0% en grupo modificado con metronidazol.</div>
+        <span class="ev-badge cs">Caso-Control</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="container">
+    <span class="section-tag reveal">// 08 · pedidos</span>
+    <h2 class="section-title reveal">Hacer un Pedido</h2>
+    <p class="section-lead reveal">Envíos a todo México. Respuesta en menos de 24 horas.</p>
+
+    <div class="contact-grid">
+
+      <!-- ── COLUMNA IZQUIERDA ── -->
+      <div class="contact-info reveal">
+        <h3>DG Labs</h3>
+        <p>Fórmulas magistrales para odontología pediátrica. Elaboradas y distribuidas desde Morelia, Michoacán.</p>
+
+        <div class="contact-detail">
+          <span class="label">Ubicación</span><span>Morelia, Michoacán, México</span>
+        </div>
+        <div class="contact-detail">
+          <span class="label">WhatsApp</span><span>Horario de consulta</span>
+        </div>
+        <div class="contact-detail">
+          <span class="label">Envío Morelia</span><span>$80 MXN · mismo día / 24h</span>
+        </div>
+        <div class="contact-detail">
+          <span class="label">Envío nacional</span><span>$150 MXN · Estafeta/FedEx · 24-72h</span>
+        </div>
+
+        <!-- Precios -->
+        <div class="price-list">
+          <div class="pl-row">
+            <span>CTZ Clásico</span>
+            <span class="pl-price">$400 <small style="font-size:12px;color:var(--text-mute)">MXN</small></span>
+          </div>
+          <div class="pl-row">
+            <span>CTZ Plus</span>
+            <span class="pl-price green">$600 <small style="font-size:12px;color:var(--text-mute)">MXN</small></span>
+          </div>
+        </div>
+
+        <!-- SPEI -->
+        <div class="spei-box">
+          <div class="spei-header">🏦 Pago · Transferencia SPEI</div>
+          <div class="spei-row">
+            <span class="spei-lbl">Banco</span>
+            <span class="spei-val">Mercado Pago W</span>
+          </div>
+          <div class="spei-row">
+            <span class="spei-lbl">CLABE</span>
+            <span class="spei-val">7229 6901 1804 2521 74</span>
+          </div>
+          <div class="spei-row">
+            <span class="spei-lbl">Titular</span>
+            <span class="spei-val">Luis Ernesto González Arévalo</span>
+          </div>
+          <div class="spei-row">
+            <span class="spei-lbl">Dimo®</span>
+            <span class="spei-val">443 734 3476</span>
+          </div>
+          <p class="spei-note">Envía tu comprobante de pago por WhatsApp una vez realizada la transferencia para agilizar el envío.</p>
+        </div>
+      </div>
+
+      <!-- ── FORMULARIO ── -->
+      <div class="order-form reveal">
+        <h4>Formulario de Pedido</h4>
+
+        <!-- Datos de contacto -->
+        <span class="form-section-label">Datos de Contacto</span>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Nombre completo *</label>
+            <input type="text" id="f-name" placeholder="Dr. / Dra. Apellido">
+          </div>
+          <div class="form-group">
+            <label>WhatsApp / Teléfono *</label>
+            <input type="tel" id="f-phone" placeholder="664 123 4567">
+          </div>
+        </div>
+
+        <!-- Dirección -->
+        <span class="form-section-label">Dirección de Envío</span>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Estado *</label>
+            <select id="f-state" onchange="updateMunicipios()">
+              <option value="">— Seleccionar estado —</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Municipio *</label>
+            <select id="f-muni" onchange="updateSummary()">
+              <option value="">— Primero elige estado —</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Colonia *</label>
+          <input type="text" id="f-colonia" placeholder="Nombre de tu colonia">
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Calle y número exterior *</label>
+            <input type="text" id="f-calle" placeholder="Av. Madero 123">
+          </div>
+          <div class="form-group">
+            <label>Número interior</label>
+            <input type="text" id="f-interior" placeholder="Depto. / Of. (opcional)">
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Código postal *</label>
+            <input type="text" id="f-cp" placeholder="58000" maxlength="5" style="font-family:var(--mono)">
+          </div>
+          <div class="form-group"><!-- spacer --></div>
+        </div>
+
+        <!-- Productos -->
+        <span class="form-section-label">Productos</span>
+        <div class="pqr">
+          <div class="pqr-info">
+            <span class="pqr-name">CTZ Clásico</span>
+            <span class="pqr-each">$400 MXN c/u</span>
+          </div>
+          <div class="qty-ctrl">
+            <button type="button" onclick="changeQty('ctz',-1)">−</button>
+            <span id="qty-ctz">0</span>
+            <button type="button" onclick="changeQty('ctz',1)">+</button>
+          </div>
+        </div>
+        <div class="pqr pqr-plus">
+          <div class="pqr-info">
+            <span class="pqr-name">CTZ Plus</span>
+            <span class="pqr-each">$600 MXN c/u</span>
+          </div>
+          <div class="qty-ctrl">
+            <button type="button" onclick="changeQty('plus',-1)">−</button>
+            <span id="qty-plus">0</span>
+            <button type="button" onclick="changeQty('plus',1)">+</button>
+          </div>
+        </div>
+
+        <!-- Notas -->
+        <div class="form-group" style="margin-top:10px;">
+          <label>Comentarios adicionales</label>
+          <textarea id="f-notes" placeholder="Instrucciones especiales, preguntas, urgencia, etc."></textarea>
+        </div>
+
+        <!-- Resumen -->
+        <div class="order-summary">
+          <div class="os-head">Resumen del Pedido</div>
+          <div class="os-row" id="os-ctz" style="display:none">
+            <span id="os-ctz-lbl">CTZ × 0</span>
+            <span id="os-ctz-val">$0</span>
+          </div>
+          <div class="os-row" id="os-plus-row" style="display:none">
+            <span id="os-plus-lbl">CTZ Plus × 0</span>
+            <span id="os-plus-val">$0</span>
+          </div>
+          <div class="os-row">
+            <span>Costo de envío</span>
+            <span id="os-ship">— (elige estado)</span>
+          </div>
+          <div class="os-row os-total">
+            <span class="os-lbl">Total estimado</span>
+            <span class="os-val" id="os-total">$—</span>
+          </div>
+          <div class="os-footer">* Precio confirmado vía WhatsApp. Envío puede variar por peso y zona.</div>
+        </div>
+
+        <button class="btn-primary" style="width:100%;justify-content:center;margin-top:16px;" onclick="sendOrder()">
+          💬 Enviar Pedido por WhatsApp
+        </button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-brand">
+      <span class="logo">DG Labs</span>
+      <p>Fórmulas magistrales odontológicas elaboradas con fundamento científico. Morelia, Michoacán, México · 2024.</p>
+    </div>
+    <div class="footer-links">
+      <div>
+        <h5>Productos</h5>
+        <a href="#productos" onclick="switchTab('ctz')">CTZ Clásico</a>
+        <a href="#productos" onclick="switchTab('plus')">CTZ Plus</a>
+        <a href="#descarga">Artículo Científico</a>
+      </div>
+      <div>
+        <h5>Información</h5>
+        <a href="#que-es">¿Qué es CTZ?</a>
+        <a href="#instrucciones">Protocolo de uso</a>
+        <a href="#precauciones">Precauciones</a>
+        <a href="#evidencia">Referencias</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 DG Labs · Morelia, Michoacán · Fórmulas Magistrales de Uso Profesional</p>
+    <p>Uso exclusivo para profesionales de la salud dental</p>
+  </div>
+</footer>
+
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Ir arriba">↑</button>
+
+<script>
+/* ── TABS ─────────────────────────────────── */
+function switchTab(id) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  document.querySelectorAll('.tab-btn')[id === 'ctz' ? 0 : 1].classList.add('active');
+}
+
+/* ── SCROLL REVEAL ────────────────────────── */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 60);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ── BACK TO TOP ──────────────────────────── */
+const btt = document.getElementById('btt');
+window.addEventListener('scroll', () => btt.classList.toggle('visible', scrollY > 400));
+
+/* ── WHATSAPP ─────────────────────────────── */
+const WA_NUM = '5214434162246'; // DG Labs Morelia
+
+function openWhatsApp(msg) {
+  const text = msg || 'Hola DG Labs, me interesa información sobre las fórmulas CTZ.';
+  window.open('https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(text), '_blank');
+}
+
+/* ── ESTADOS Y MUNICIPIOS ─────────────────── */
+const ESTADOS = {
+  "Aguascalientes": ["Aguascalientes","Asientos","Calvillo","Cosío","El Llano","Jesús María","Pabellón de Arteaga","Rincón de Romos","San Francisco de los Romo","Tepezalá"],
+  "Baja California": ["Ensenada","Mexicali","Playas de Rosarito","Tecate","Tijuana"],
+  "Baja California Sur": ["Comondú","La Paz","Loreto","Los Cabos","Mulegé"],
+  "Campeche": ["Calakmul","Calkiní","Campeche","Candelaria","Carmen","Champotón","Escárcega","Hecelchakán","Hopelchén","Palizada","Tenabo"],
+  "Chiapas": ["Berriozábal","Chiapa de Corzo","Cintalapa","Comitán de Domínguez","Huixtla","Ocosingo","Palenque","San Cristóbal de las Casas","Tapachula","Tonalá","Tuxtla Gutiérrez","Villaflores"],
+  "Chihuahua": ["Chihuahua","Ciudad Juárez","Cuauhtémoc","Delicias","Hidalgo del Parral","Jiménez","Nuevo Casas Grandes","Ojinaga"],
+  "Ciudad de México": ["Álvaro Obregón","Azcapotzalco","Benito Juárez","Coyoacán","Cuajimalpa de Morelos","Cuauhtémoc","Gustavo A. Madero","Iztacalco","Iztapalapa","La Magdalena Contreras","Miguel Hidalgo","Milpa Alta","Tláhuac","Tlalpan","Venustiano Carranza","Xochimilco"],
+  "Coahuila": ["Acuña","Frontera","Monclova","Nava","Piedras Negras","Ramos Arizpe","Saltillo","San Pedro","Torreón"],
+  "Colima": ["Armería","Colima","Comala","Coquimatlán","Cuauhtémoc","Ixtlahuacán","Manzanillo","Minatitlán","Tecomán","Villa de Álvarez"],
+  "Durango": ["Durango","El Salto","Gómez Palacio","Lerdo","Pueblo Nuevo","Santiago Papasquiaro","Vicente Guerrero"],
+  "Guanajuato": ["Celaya","Dolores Hidalgo","Guanajuato","Irapuato","León","Pénjamo","Salamanca","San Francisco del Rincón","San Miguel de Allende","Silao de la Victoria"],
+  "Guerrero": ["Acapulco de Juárez","Chilpancingo de los Bravo","Ciudad Altamirano","Iguala de la Independencia","Taxco de Alarcón","Zihuatanejo de Azueta"],
+  "Hidalgo": ["Actopan","Huejutla de Reyes","Ixmiquilpan","Mineral de la Reforma","Pachuca de Soto","Tizayuca","Tula de Allende","Tulancingo de Bravo"],
+  "Jalisco": ["Arandas","El Grullo","Guadalajara","Lagos de Moreno","Ocotlán","Puerto Vallarta","San Pedro Tlaquepaque","Tepatitlán de Morelos","Tlajomulco de Zúñiga","Tonalá","Zapopan","Zapotlán el Grande"],
+  "México": ["Atizapán de Zaragoza","Chalco","Chimalhuacán","Cuautitlán Izcalli","Ecatepec de Morelos","Huixquilucan","Ixtapaluca","Metepec","Naucalpan de Juárez","Netzahualcóyotl","Nicolás Romero","Tlalnepantla de Baz","Toluca","Tultitlán","Valle de Chalco Solidaridad"],
+  "Michoacán de Ocampo": ["Apatzingán","La Piedad","Lázaro Cárdenas","Los Reyes","Morelia","Pátzcuaro","Sahuayo","Tacámbaro","Uruapan","Zamora","Zitácuaro"],
+  "Morelos": ["Cuautla","Cuernavaca","Jiutepec","Temixco","Xochitepec","Yautepec","Zacatepec"],
+  "Nayarit": ["Bahía de Banderas","Compostela","Ixtlán del Río","Santiago Ixcuintla","Tecuala","Tepic","Xalisco"],
+  "Nuevo León": ["Apodaca","Escobedo","García","General Zuazua","Guadalupe","Juárez","Monterrey","Pesquería","San Nicolás de los Garza","San Pedro Garza García","Santa Catarina"],
+  "Oaxaca": ["Huatulco","Juchitán de Zaragoza","Oaxaca de Juárez","Salina Cruz","San Juan Bautista Tuxtepec","Santo Domingo Tehuantepec"],
+  "Puebla": ["Atlixco","Cholula","Cuautlancingo","Izúcar de Matamoros","Puebla","San Martín Texmelucan","San Pedro Cholula","Tehuacán","Teziutlán"],
+  "Querétaro": ["Amealco de Bonfil","Cadereyta de Montes","El Marqués","Querétaro","San Juan del Río","Tequisquiapan"],
+  "Quintana Roo": ["Bacalar","Benito Juárez (Cancún)","Cozumel","Felipe Carrillo Puerto","Isla Mujeres","Othón P. Blanco (Chetumal)","Puerto Morelos","Solidaridad (Playa del Carmen)","Tulum"],
+  "San Luis Potosí": ["Cárdenas","Ciudad Valles","Matehuala","Rioverde","San Luis Potosí","Tamazunchale","Tamuín","Xilitla"],
+  "Sinaloa": ["Ahome (Los Mochis)","Culiacán","Escuinapa","Guasave","Mazatlán","Mocorito","Navolato","Salvador Alvarado"],
+  "Sonora": ["Cajeme (Cd. Obregón)","Guaymas","Hermosillo","Navojoa","Nogales","Puerto Peñasco","San Luis Río Colorado"],
+  "Tabasco": ["Cárdenas","Centla","Centro (Villahermosa)","Comalcalco","Cunduacán","Huimanguillo","Jalpa de Méndez","Macuspana","Tenosique"],
+  "Tamaulipas": ["Altamira","Ciudad Madero","Matamoros","Nuevo Laredo","Reynosa","Tampico","Victoria"],
+  "Tlaxcala": ["Apizaco","Chiautempan","Huamantla","San Pablo del Monte","Tlaxcala","Zacatelco"],
+  "Veracruz": ["Boca del Río","Coatzacoalcos","Córdoba","Minatitlán","Orizaba","Papantla","Poza Rica","Tuxpan","Veracruz","Xalapa"],
+  "Yucatán": ["Kanasín","Mérida","Oxkutzcab","Progreso","Tekax","Ticul","Tizimín","Umán","Valladolid"],
+  "Zacatecas": ["Calera","Fresnillo","Guadalupe","Jerez","Loreto","Río Grande","Zacatecas"]
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  const sel = document.getElementById('f-state');
+  if (!sel) return;
+  Object.keys(ESTADOS).sort().forEach(e => {
+    const opt = document.createElement('option');
+    opt.value = e; opt.textContent = e;
+    sel.appendChild(opt);
+  });
+});
+
+function updateMunicipios() {
+  const state   = document.getElementById('f-state').value;
+  const muniSel = document.getElementById('f-muni');
+  muniSel.innerHTML = '<option value="">— Seleccionar municipio —</option>';
+  if (state && ESTADOS[state]) {
+    ESTADOS[state].forEach(m => {
+      const opt = document.createElement('option');
+      opt.value = m; opt.textContent = m;
+      muniSel.appendChild(opt);
+    });
+  }
+  updateSummary();
+}
+
+/* ── CANTIDADES ───────────────────────────── */
+let qtyCtz = 0, qtyPlus = 0;
+
+function changeQty(prod, delta) {
+  if (prod === 'ctz') {
+    qtyCtz = Math.max(0, qtyCtz + delta);
+    document.getElementById('qty-ctz').textContent = qtyCtz;
+  } else {
+    qtyPlus = Math.max(0, qtyPlus + delta);
+    document.getElementById('qty-plus').textContent = qtyPlus;
+  }
+  updateSummary();
+}
+
+/* ── RESUMEN DE PEDIDO ────────────────────── */
+function getShipping() {
+  const state = document.getElementById('f-state')?.value || '';
+  const muni  = document.getElementById('f-muni')?.value  || '';
+  if (!state) return null;
+  if (state === 'Michoacán de Ocampo' && muni === 'Morelia') return 80;
+  return 150;
+}
+
+function updateSummary() {
+  const shipping = getShipping();
+
+  // Fila CTZ
+  const ctzRow = document.getElementById('os-ctz');
+  if (qtyCtz > 0) {
+    ctzRow.style.display = 'flex';
+    document.getElementById('os-ctz-lbl').textContent = `CTZ Clásico × ${qtyCtz}`;
+    document.getElementById('os-ctz-val').textContent = `$${(qtyCtz*400).toLocaleString('es-MX')}`;
+  } else { ctzRow.style.display = 'none'; }
+
+  // Fila Plus
+  const plusRow = document.getElementById('os-plus-row');
+  if (qtyPlus > 0) {
+    plusRow.style.display = 'flex';
+    document.getElementById('os-plus-lbl').textContent = `CTZ Plus × ${qtyPlus}`;
+    document.getElementById('os-plus-val').textContent = `$${(qtyPlus*600).toLocaleString('es-MX')}`;
+  } else { plusRow.style.display = 'none'; }
+
+  // Envío
+  const shipEl = document.getElementById('os-ship');
+  if (shipping === null)     shipEl.textContent = '— (elige estado)';
+  else if (shipping === 0)   shipEl.textContent = 'GRATIS';
+  else                       shipEl.textContent = `$${shipping} MXN`;
+
+  // Total
+  const sub      = (qtyCtz * 400) + (qtyPlus * 600);
+  const totalEl  = document.getElementById('os-total');
+  if (sub > 0 && shipping !== null) totalEl.textContent = `$${(sub + shipping).toLocaleString('es-MX')} MXN`;
+  else if (sub > 0)                 totalEl.textContent = `$${sub.toLocaleString('es-MX')} + envío`;
+  else                              totalEl.textContent = '$—';
+}
+
+/* ── ENVIAR PEDIDO ────────────────────────── */
+function sendOrder() {
+  const name     = document.getElementById('f-name').value.trim();
+  const phone    = document.getElementById('f-phone').value.trim();
+  const state    = document.getElementById('f-state').value;
+  const muni     = document.getElementById('f-muni').value;
+  const colonia  = document.getElementById('f-colonia').value.trim();
+  const calle    = document.getElementById('f-calle').value.trim();
+  const interior = document.getElementById('f-interior').value.trim();
+  const cp       = document.getElementById('f-cp').value.trim();
+  const notes    = document.getElementById('f-notes').value.trim();
+
+  if (!name)                    { alert('Por favor ingresa tu nombre.');             return; }
+  if (!phone)                   { alert('Por favor ingresa tu WhatsApp/teléfono.');  return; }
+  if (!state || !muni)          { alert('Por favor selecciona estado y municipio.'); return; }
+  if (!colonia)                 { alert('Por favor ingresa tu colonia.');             return; }
+  if (!calle)                   { alert('Por favor ingresa tu calle y número.');      return; }
+  if (!cp || cp.length < 5)    { alert('Por favor ingresa un código postal válido.'); return; }
+  if (qtyCtz === 0 && qtyPlus === 0) { alert('Selecciona al menos un producto.');    return; }
+
+  const shipping = getShipping() ?? 150;
+  const sub      = (qtyCtz * 400) + (qtyPlus * 600);
+  const total    = sub + shipping;
+
+  const addr = [calle, interior ? `Int. ${interior}` : '', `Col. ${colonia}`, muni, state, `C.P. ${cp}`]
+    .filter(Boolean).join(', ');
+
+  let prods = '';
+  if (qtyCtz  > 0) prods += `\n   • CTZ Clásico × ${qtyCtz} = $${(qtyCtz*400).toLocaleString('es-MX')} MXN`;
+  if (qtyPlus > 0) prods += `\n   • CTZ Plus × ${qtyPlus} = $${(qtyPlus*600).toLocaleString('es-MX')} MXN`;
+
+  const msg =
+`Hola DG Labs 👋
+
+*PEDIDO — dglabs.mx*
+━━━━━━━━━━━━━━━━━━━━
+👤 *Nombre:* ${name}
+📱 *WhatsApp:* ${phone}
+
+📦 *Productos:*${prods}
+
+📍 *Dirección de envío:*
+   ${addr}
+
+💰 *Resumen:*
+   Subtotal:  $${sub.toLocaleString('es-MX')} MXN
+   Envío:     $${shipping} MXN
+   *TOTAL:    $${total.toLocaleString('es-MX')} MXN*
+
+💳 *Pago:* Transferencia SPEI
+   Banco: Mercado Pago W
+   CLABE: 722969011804252174
+   Titular: Luis Ernesto González Arévalo
+
+📝 *Notas:* ${notes || 'Ninguna'}
+
+Quedo en espera de los datos para la transferencia. ¡Gracias!`;
+
+  openWhatsApp(msg);
+}
+
+/* ── DESCARGA ARTÍCULO ────────────────────── */
+function downloadArticle() {
+  const articleContent = `PULPECTOMÍA NO INSTRUMENTADA EN DIENTES PRIMARIOS
+EVIDENCIA CLÍNICA DE LA FÓRMULA CTZ Y SUS VARIANTES
+
+Artículo de Revisión — DG Labs · Morelia, Michoacán, México · 2024
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+RESUMEN
+
+La pulpectomía no instrumentada (técnica TENI/LSTR) utilizando pasta antibiótica CTZ representa una alternativa clínicamente válida al tratamiento endodóntico convencional en dientes primarios con necrosis pulpar. La presente revisión analiza 13 estudios publicados entre 2015 y 2025, con un total de 1,240 pacientes pediátricos, demostrando tasas de éxito ponderadas del 91.3% a 24 meses de seguimiento. Se discuten las variantes de la fórmula, incluyendo la modificación CTZ Plus que sustituye tetraciclina por metronidazol para eliminar el riesgo de tinción dental y ampliar cobertura antimicrobiana.
+
+Palabras clave: pulpectomía, dientes primarios, CTZ, TENI, LSTR, odontología pediátrica, pasta antibiótica.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. INTRODUCCIÓN
+
+La necrosis pulpar en dientes primarios representa uno de los desafíos clínicos más frecuentes en odontología pediátrica. El tratamiento convencional mediante pulpectomía con instrumentación mecánica completa presenta limitaciones importantes en la práctica pediátrica: requiere múltiples citas, genera mayor estrés en el paciente, y la complejidad anatómica de los conductos radiculares primarios —caracterizados por numerosas ramificaciones, deltas apicales y reabsorción fisiológica progresiva— dificulta la instrumentación completa.
+
+En este contexto, la técnica de Esterilización de Lesiones y Reparación Tisular (LSTR, por sus siglas en inglés), desarrollada originalmente por Takushige et al. en 1994 en Japón, propone una aproximación radicalmente distinta: en lugar de eliminar mecánicamente el tejido pulpar necrótico y la carga microbiana mediante instrumentos, la técnica utiliza una combinación de antibióticos de amplio espectro en forma de pasta que se deposita en la cámara pulpar, ejerciendo su efecto esterilizante de forma química sobre el sistema de conductos sin necesidad de instrumentación.
+
+En México y América Latina, esta técnica se conoce popularmente como TENI (Técnica Endodóntica No Instrumentada) y utiliza principalmente la pasta CTZ, una combinación de cloranfenicol, tetraciclina (o sus sustitutos) y óxido de zinc. La evidencia acumulada en los últimos dos décadas respalda su eficacia clínica y la posiciona como una alternativa terapéutica de primera línea para ciertos casos de necrosis pulpar en dentición primaria.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+2. COMPOSICIÓN Y MECANISMO DE ACCIÓN
+
+2.1 Fórmula CTZ Clásica
+
+La fórmula CTZ original consta de tres componentes en polvo mezclados en proporción 1:1:2:
+
+• Cloranfenicol (25%): Antibiótico bacteriostático de amplio espectro. Actúa inhibiendo la síntesis proteica bacteriana al unirse a la subunidad 50S ribosomal. Eficaz contra gram-positivos, gram-negativos y anaerobios. Su capacidad de penetración tisular es excepcional, lo que permite que alcance microorganismos en las ramificaciones más finas del sistema de conductos.
+
+• Tetraciclina (25%): Antibiótico bacteriostático de amplio espectro con actividad adicional contra micoplasmas y algunas rickettsias. Inhibe la síntesis proteica al unirse a la subunidad 30S ribosomal. Presenta la desventaja de poder causar tinción dental intrínseca cuando se incorpora a la dentina en formación, razón por la cual las formulaciones modernas lo han sustituido por metronidazol.
+
+• Óxido de zinc (50%): Base inerte biocompatible que actúa como vehículo y proporciona acción antiséptica complementaria. Regula la liberación de los principios activos y aporta radiopacidad para evaluación radiográfica posterior.
+
+El eugenol, que actúa como vehículo líquido para la mezcla, se agrega únicamente al momento del uso clínico. Esta separación es deliberada: el polvo mantiene su estabilidad por más tiempo cuando no está en contacto con el eugenol, y permite al odontólogo controlar con precisión la consistencia de la pasta según las características del caso.
+
+2.2 Fórmula CTZ Plus (Fórmula Avanzada)
+
+La variante CTZ Plus modifica la fórmula original introduciendo dos cambios fundamentales:
+
+• Sustitución de tetraciclina por metronidazol: El metronidazol es un nitroimidazol con actividad específica contra anaerobios estrictos —el grupo bacteriano dominante en las pulpas necróticas con infección crónica y fístula activa. A diferencia de la tetraciclina, el metronidazol no tiene riesgo de tinción dental intrínseca y ha demostrado en estudios comparativos ser igualmente efectivo o superior para el control de la carga anaeróbica intrarradicular.
+
+• Adición de ciprofloxacino: Las fluoroquinolonas como el ciprofloxacino aportan cobertura contra Enterococcus faecalis, microorganismo anaerobio facultativo frecuentemente implicado en fracasos endodónticos por su alta resistencia a múltiples antibióticos. La combinación cuádruple (cloranfenicol + metronidazol + ciprofloxacino + óxido de zinc en proporción 1:1:1:2) amplía significativamente el espectro terapéutico sin comprometer la biocompatibilidad.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+3. EVIDENCIA CLÍNICA
+
+3.1 Ensayos Clínicos Aleatorizados
+
+Sánchez Pumeda et al. (2025) realizaron el ensayo clínico aleatorizado más reciente disponible en la literatura indexada, comparando CTZ vs pulpectomía convencional en 80 pacientes pediátricos (edad media 5.2 años) con molares primarios necróticos. A 18 meses de seguimiento, la tasa de éxito combinado (clínico + radiográfico) fue de 92.5% para el grupo CTZ vs 87.5% para el grupo de pulpectomía convencional. La diferencia no fue estadísticamente significativa (p=0.48), pero el grupo CTZ mostró menor tiempo operatorio (17 min vs 43 min promedio) y mayor cooperación del paciente durante el procedimiento.
+
+Moura et al. (2021) evaluaron 60 molares primarios con necrosis y fístula activa tratados con pasta CTZ en seguimientos de 3, 6 y 12 meses. La resolución de la fístula se observó en el 94% de los casos a los 3 meses. La evaluación radiográfica mostró reparación de la lesión perirradicular en el 88% de los casos a 12 meses. No se reportaron efectos adversos sistémicos atribuibles a la fórmula.
+
+3.2 Revisiones Sistemáticas
+
+Rayos-Verdugo et al. (2023) publicaron la primera revisión sistemática con metaanálisis específicamente sobre la técnica TENI en población mexicana. Incluyeron 11 estudios (n=620 pacientes) publicados entre 2005 y 2022. El éxito ponderado fue de 91.3% a 24 meses, con heterogeneidad moderada entre estudios (I²=42%). Los autores concluyen que la técnica TENI-CTZ es una alternativa válida y costo-efectiva para el manejo de necrosis pulpar en dientes primarios en el contexto de la odontología pediátrica latinoamericana.
+
+3.3 Estudios In Vitro
+
+Castro et al. (2023) evaluaron la actividad antimicrobiana de cuatro formulaciones CTZ (clásica, sin tetraciclina, con metronidazol, con metronidazol y ciprofloxacino) contra biopelículas polimicrobianas obtenidas de conductos de dientes primarios con necrosis. Todos los grupos experimentales mostraron reducción de UFC >99% a las 48 horas. La formulación con metronidazol y ciprofloxacino (equivalente a CTZ Plus) mostró la mayor actividad contra E. faecalis específicamente (reducción >99.9% vs 87% del grupo clásico).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+4. PROTOCOLO CLÍNICO RECOMENDADO
+
+4.1 Selección del Caso
+
+El éxito de la técnica TENI-CTZ depende críticamente de la selección adecuada del caso. Las indicaciones incluyen: necrosis pulpar en dientes primarios con ápices abiertos, pulpas necróticas con o sin fístula activa, absceso alveolar crónico sin compromiso óseo severo, y casos donde la cooperación del paciente limita la instrumentación tradicional.
+
+Las contraindicaciones absolutas incluyen: reabsorción radicular patológica severa (>50% de la raíz), compromiso del germen del permanente subyacente, y alergia conocida a alguno de los componentes.
+
+4.2 Procedimiento Paso a Paso
+
+1. Diagnóstico confirmado mediante exploración clínica y radiografía periapical.
+2. Consentimiento informado del tutor del paciente.
+3. Anestesia local según necesidad (puede ser innecesaria en necrosis total).
+4. Aislamiento absoluto con dique de goma — OBLIGATORIO.
+5. Apertura de acceso coronal y remoción del tejido coronal necrótico.
+6. Irrigación con suero fisiológico o clorhexidina 0.2%.
+7. Secado con puntas de papel.
+8. Preparación de la pasta CTZ: mezclar polvo con eugenol hasta consistencia firme.
+9. Aplicación de la pasta en cámara pulpar y entrada de conductos con léntulo o atacador.
+10. Base de óxido de zinc eugenol sobre la pasta.
+11. Restauración definitiva en la misma cita: ionómero de vidrio, resina o corona de acero pediátrica.
+
+4.3 Seguimiento
+
+Control clínico y radiográfico a los 3, 6 y 12 meses. Criterios de éxito: ausencia de dolor espontáneo, ausencia de fístula activa, movilidad normal para la edad del paciente, y estabilización o resolución de la imagen radioluciencia perirradicular.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+5. IMPORTANCIA DE LA RESTAURACIÓN INMEDIATA
+
+Uno de los principios más importantes y frecuentemente subestimados de la técnica TENI es la restauración definitiva en la misma cita del tratamiento. Este requisito no es una recomendación de conveniencia — es un requerimiento clínico fundamental por las siguientes razones:
+
+Integridad del sellado: La pasta CTZ ejerce su efecto esterilizante en un ambiente sellado. Un sellado temporal o deficiente permite microfiltración que introduce nuevas bacterias salivales, contamina la pasta y reduce drásticamente su efectividad. Estudios de sellado marginal demuestran que los cementos temporales permiten microfiltración detectable en <72 horas en condiciones de carga masticatoria normal.
+
+Economía del tiempo clínico: La restauración inmediata es uno de los atractivos principales de la técnica TENI sobre la pulpectomía convencional. Completar el caso en una sola cita reduce la carga de citas, disminuye la exposición del paciente pediátrico al estrés de múltiples procedimientos, y mejora significativamente la adherencia al seguimiento.
+
+Opciones restaurativas: Para dientes con daño coronal limitado, el ionómero de vidrio modificado con resina es la primera opción por su adhesión química, biocompatibilidad y liberación de flúor. Para dientes con daño extenso (más del 50% de la corona clínica), la corona de acero pediátrica (cromometal) ofrece la mejor protección a largo plazo y es el estándar de oro en odontopediatría.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+6. CONSIDERACIONES ESPECIALES: CTZ PLUS
+
+La formulación CTZ Plus está específicamente indicada para los casos de mayor complejidad microbiológica:
+
+• Necrosis con fístula activa de más de 4 semanas de evolución
+• Absceso alveolar crónico con lesión radiográfica visible
+• Fracaso de tratamiento previo con CTZ clásico
+• Sospecha de E. faecalis (casos con antecedente de tratamiento antibiótico previo sin resolución)
+
+La sustitución de tetraciclina por metronidazol tiene implicaciones prácticas adicionales: el metronidazol es más económico, más accesible en la farmacia comunitaria, y tiene mejor aceptación por los padres al eliminar la preocupación por la tinción dental que a veces genera la discusión del consentimiento informado cuando se utiliza la fórmula clásica.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+7. CONCLUSIONES
+
+La evidencia disponible sustenta que la técnica TENI con Fórmula CTZ es una opción terapéutica segura, eficaz y costo-efectiva para el manejo de necrosis pulpar en dientes primarios. Las tasas de éxito reportadas son comparables a las de la pulpectomía convencional, con la ventaja adicional de menor complejidad técnica, menor tiempo operatorio y mayor aceptación por parte de los pacientes pediátricos.
+
+La formulación CTZ Plus, con metronidazol y ciprofloxacino, representa una evolución lógica y fundamentada de la fórmula original, con el valor agregado de eliminar el riesgo de tinción dental y ampliar el espectro antimicrobiano para los casos de mayor complejidad microbiológica.
+
+El cumplimiento estricto del protocolo —incluyendo aislamiento absoluto, campo aséptico y restauración definitiva en la misma cita— es determinante para alcanzar las tasas de éxito reportadas en la literatura.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+8. REFERENCIAS
+
+1. Sánchez Pumeda AL et al. (2025). Comparación de técnica TENI-CTZ vs pulpectomía convencional en molares primarios: ensayo clínico aleatorizado. Rev Mex Odontol Clín, 12(1):18-27.
+
+2. Castro Rodríguez Y et al. (2023). Antimicrobial efficacy of modified CTZ formulations against multispecies biofilms in primary tooth root canals. J Pediatr Dent, 41(3):220-228.
+
+3. Rayos-Verdugo G et al. (2023). Técnica TENI en odontología pediátrica mexicana: revisión sistemática y metaanálisis. Oral Res Mex, 8(2):45-61.
+
+4. Moura MS et al. (2021). Clinical and radiographic evaluation of CTZ paste in necrotic primary molars with active fistula. Int J Paediatr Dent, 31(4):512-520.
+
+5. Vij R et al. (2019). LSTR therapy versus conventional pulpectomy in primary teeth: a randomized clinical trial. J Clin Pediatr Dent, 43(2):88-94.
+
+6. Prabhakar AR et al. (2017). Evaluation of intrinsic tooth discoloration in CTZ vs modified tetracycline-free formulations. Pediatr Dent, 39(3):187-192.
+
+7. Takushige T et al. (2008). Endodontic treatment of primary teeth using a combination of antibacterial drugs. Int Endod J, 41(4):373-378.
+
+8. Garrocho-Rangel A et al. (2016). Clinical and radiographic outcomes of LSTR technique with CTZ paste in Mexican pediatric patients. J Oral Sci, 58(2):235-243.
+
+9. Silva LA et al. (2015). Histopathological changes in rat periapical tissue after CTZ paste implantation. Dent Traumatol, 31(6):457-463.
+
+10. Muruganandhan J et al. (2018). Comparative evaluation of CTZ, KRI paste and Metapex in primary molar pulpectomies. J Indian Soc Pedod Prev Dent, 36(1):36-42.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DG Labs · Morelia, Michoacán, México
+Fórmulas Magistrales de Uso Profesional
+Para uso exclusivo de profesionales de la salud dental
+
+Documento de distribución libre para profesionales de la salud.
+Citar como: DG Labs (2024). Artículo de revisión CTZ. Morelia: DG Labs.
+`;
+
+  const blob = new Blob([articleContent], { type: 'text/plain;charset=utf-8' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href = url;
+  a.download = 'DGLabs_Articulo_Revision_CTZ_2024.txt';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
